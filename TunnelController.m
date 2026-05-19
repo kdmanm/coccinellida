@@ -10,14 +10,16 @@
 
 #import "TunnelController.h"
 #import "Tunnel.h"
-#import <Growl/Growl.h>
 
 @implementation TunnelController
 
 - (void) awakeFromNib {
-	
-	[GrowlApplicationBridge setGrowlDelegate:self];
-	
+
+	UNUserNotificationCenter* unCenter = [UNUserNotificationCenter currentNotificationCenter];
+	[unCenter setDelegate: self];
+	[unCenter requestAuthorizationWithOptions: UNAuthorizationOptionAlert | UNAuthorizationOptionSound
+						   completionHandler: ^(BOOL granted, NSError* _Nullable error) { (void)granted; (void)error; }];
+
 	onSound = [[NSSound alloc] initWithContentsOfFile: [[NSBundle bundleForClass:[self class]] pathForResource: @"on" ofType: @"mp3"] byReference: YES];
 	[onSound setVolume: 0.2];
 	offSound = [[NSSound alloc] initWithContentsOfFile: [[NSBundle bundleForClass:[self class]] pathForResource: @"off" ofType: @"mp3"] byReference: YES];
@@ -46,11 +48,24 @@
 	[NSThread detachNewThreadSelector: @selector(checkTunnels) toTarget:self withObject:nil ];	
 }
 
-- (NSDictionary *) registrationDictionaryForGrowl {
-	NSArray* notifications = [NSArray arrayWithObjects: @"Tunnel Started", @"Tunnel Stopped", @"Time Out", @"Connection Established", @"Connection Refused", @"Connection Error", @"Wrong Password" , nil];
-	NSDictionary* dict = [NSDictionary dictionaryWithObjects: [NSArray arrayWithObjects: notifications, notifications, nil ]					
-					forKeys: [NSArray arrayWithObjects: GROWL_NOTIFICATIONS_ALL, GROWL_NOTIFICATIONS_DEFAULT, nil] ];
-	return dict;
+- (void) postNotificationForTunnel: (Tunnel*) tunnel body: (NSString*) body {
+	UNMutableNotificationContent* content = [[UNMutableNotificationContent alloc] init];
+	content.title = [NSString stringWithFormat: @"Tunnel %@", [tunnel name]];
+	content.body = body;
+	UNNotificationRequest* req = [UNNotificationRequest requestWithIdentifier: [[NSUUID UUID] UUIDString]
+																	  content: content
+																	  trigger: nil];
+	[[UNUserNotificationCenter currentNotificationCenter] addNotificationRequest: req withCompletionHandler: nil];
+}
+
+- (void) userNotificationCenter: (UNUserNotificationCenter*) center
+		willPresentNotification: (UNNotification*) notification
+		  withCompletionHandler: (void (^)(UNNotificationPresentationOptions)) completionHandler {
+	if (@available(macOS 11.0, *)) {
+		completionHandler(UNNotificationPresentationOptionBanner | UNNotificationPresentationOptionList);
+	} else {
+		completionHandler(UNNotificationPresentationOptionAlert);
+	}
 }
 
 -(void) checkTunnels {
@@ -87,30 +102,30 @@
 			[onSound play];
 	
 		if ( [growlNotificationsButton state] == NSOnState )
-			[GrowlApplicationBridge notifyWithTitle: [NSString stringWithFormat: @"Tunnel %@", [tunnel name]] description: @"Tunnel started " notificationName: @"Tunnel Started" iconData: nil priority: 0 isSticky: NO clickContext: nil];
+			[self postNotificationForTunnel: tunnel body: @"Tunnel started"];
 	}
-	
+
 	if( [status isEqualToString: @"STOP"] ){
 		if ( [soundEffectsButton state] == NSOnState )
 			[offSound play];
-	
+
 		if ( [growlNotificationsButton state] == NSOnState )
-			[GrowlApplicationBridge notifyWithTitle: [NSString stringWithFormat: @"Tunnel %@", [tunnel name]] description: @"Tunnel stopped " notificationName: @"Tunnel Stopped" iconData: nil priority: 0 isSticky: NO clickContext: nil];
+			[self postNotificationForTunnel: tunnel body: @"Tunnel stopped"];
 	}
-	
+
 	if( [status isEqualToString: @"TIME_OUT"] ){
 		if ( [growlNotificationsButton state] == NSOnState )
-			[GrowlApplicationBridge notifyWithTitle: [NSString stringWithFormat: @"Tunnel %@", [tunnel name]] description: @"Time out occured " notificationName: @"Time Out" iconData: nil priority: 0 isSticky: NO clickContext: nil];
+			[self postNotificationForTunnel: tunnel body: @"Time out occured"];
 	}
-	
+
 	if( [status isEqualToString: @"CONNECTED"] ){
 		if ( [growlNotificationsButton state] == NSOnState )
-			[GrowlApplicationBridge notifyWithTitle: [NSString stringWithFormat: @"Tunnel %@", [tunnel name]] description: @"Connection established" notificationName: @"Connection Established" iconData: nil priority: 0 isSticky: NO clickContext: nil];
+			[self postNotificationForTunnel: tunnel body: @"Connection established"];
 	}
-	
+
 	if( [status isEqualToString: @"WRONG_PASSWORD"] ){
 		if ( [growlNotificationsButton state] == NSOnState )
-			[GrowlApplicationBridge notifyWithTitle: [NSString stringWithFormat: @"Tunnel %@", [tunnel name]] description: @"Login/Password incorrect" notificationName: @"Wrong Password" iconData: nil priority: 0 isSticky: NO clickContext: nil];
+			[self postNotificationForTunnel: tunnel body: @"Login/Password incorrect"];
 		
 		passwordChangeTunnel = tunnel;
 		[passwordChangeTextField setStringValue: @""];
@@ -140,7 +155,7 @@
 	
 	if( [status isEqualToString: @"CONNECTION_REFUSED"] ){
 		if ( [growlNotificationsButton state] == NSOnState )
-			[GrowlApplicationBridge notifyWithTitle: [NSString stringWithFormat: @"Tunnel %@", [tunnel name]] description: @"Connection refused" notificationName: @"Connection Refused" iconData: nil priority: 0 isSticky: NO clickContext: nil];
+			[self postNotificationForTunnel: tunnel body: @"Connection refused"];
 		
 		[tunnel stop];
 		NSAlert* alert = [NSAlert new];
@@ -157,7 +172,7 @@
 	
 	if( [status isEqualToString: @"CONNECTION_ERROR"] ){
 		if ( [growlNotificationsButton state] == NSOnState )
-			[GrowlApplicationBridge notifyWithTitle: [NSString stringWithFormat: @"Tunnel %@", [tunnel name]] description: @"Connection error" notificationName: @"Connection Error" iconData: nil priority: 0 isSticky: NO clickContext: nil];
+			[self postNotificationForTunnel: tunnel body: @"Connection error"];
 	}
 }
 

@@ -190,36 +190,12 @@
                                             <rect key="frame" x="9" y="179" width="185" height="18"/>
                                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                             <animations/>
-                                            <buttonCell key="cell" type="check" title="Enable growl notifications" bezelStyle="regularSquare" imagePosition="left" alignment="left" state="on" inset="2" id="702">
+                                            <buttonCell key="cell" type="check" title="Enable notifications" bezelStyle="regularSquare" imagePosition="left" alignment="left" state="on" inset="2" id="702">
                                                 <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                                 <font key="font" metaFont="system"/>
                                             </buttonCell>
                                             <connections>
                                                 <action selector="enableGrowlNotifications:" target="479" id="705"/>
-                                            </connections>
-                                        </button>
-                                        <button id="708">
-                                            <rect key="frame" x="9" y="157" width="226" height="18"/>
-                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                                            <animations/>
-                                            <buttonCell key="cell" type="check" title="Check for updates automatically" bezelStyle="regularSquare" imagePosition="left" alignment="left" state="on" inset="2" id="709">
-                                                <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
-                                                <font key="font" metaFont="system"/>
-                                            </buttonCell>
-                                            <connections>
-                                                <action selector="checkForUpdates:" target="479" id="712"/>
-                                            </connections>
-                                        </button>
-                                        <button verticalHuggingPriority="750" id="716">
-                                            <rect key="frame" x="86" y="123" width="196" height="25"/>
-                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                                            <animations/>
-                                            <buttonCell key="cell" type="roundTextured" title="Check for Updates Now" bezelStyle="texturedRounded" alignment="center" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="717">
-                                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                                <font key="font" metaFont="system"/>
-                                            </buttonCell>
-                                            <connections>
-                                                <action selector="checkForUpdates:" target="706" id="718"/>
                                             </connections>
                                         </button>
                                     </subviews>
@@ -354,7 +330,6 @@
         </window>
         <customObject id="479" customClass="PrefController">
             <connections>
-                <outlet property="checkForUpdatesButton" destination="708" id="711"/>
                 <outlet property="generalToolbarItem" destination="518" id="532"/>
                 <outlet property="growlNotificationsButton" destination="701" id="704"/>
                 <outlet property="lanchOnStartupButton" destination="524" id="528"/>
@@ -364,7 +339,6 @@
                 <outlet property="toolbar" destination="510" id="530"/>
                 <outlet property="tunnelsList" destination="564" id="570"/>
                 <outlet property="tunnelsToolbarItem" destination="529" id="533"/>
-                <outlet property="updater" destination="706" id="710"/>
             </connections>
         </customObject>
         <window title="Window" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" hidesOnDeactivate="YES" oneShot="NO" releasedWhenClosed="NO" showsToolbarButton="NO" visibleAtLaunch="NO" animationBehavior="default" id="601" userLabel="TunnelWindow">
@@ -937,7 +911,6 @@
                 <animations/>
             </view>
         </window>
-        <customObject id="706" customClass="SUUpdater"/>
         <menu id="841" userLabel="DummyMenu">
             <items>
                 <menuItem title="Edit" id="746">

@@ -9,28 +9,24 @@
 //
 
 #import <Cocoa/Cocoa.h>
-#import <Sparkle/Sparkle.h>
 
 
 @interface PrefController : NSObject {
-	
-	IBOutlet SUUpdater* updater;
-	
+
 	IBOutlet NSWindow* prefWindow;
-	
+
 	IBOutlet NSToolbar* toolbar;
-	
+
 	IBOutlet NSTabView* tabView;
-	
+
 	IBOutlet NSToolbarItem* generalToolbarItem;
-	
+
 	IBOutlet NSToolbarItem* tunnelsToolbarItem;
-	
+
 	IBOutlet NSButton* lanchOnStartupButton;
 	IBOutlet NSButton* soundEffectsButton;
 	IBOutlet NSButton* growlNotificationsButton;
-	IBOutlet NSButton* checkForUpdatesButton;
-	
+
 	IBOutlet NSTableView* tunnelsList;
 
 }
@@ -40,8 +36,6 @@
 - (IBAction) enableSoundEffects: (id) sender;
 
 - (IBAction) enableGrowlNotifications: (id) sender;
-
-- (IBAction) checkForUpdates: (id) sender;
 
 - (IBAction) launchOnStartup: (id) sender;
 

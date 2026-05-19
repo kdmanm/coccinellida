@@ -9,11 +9,11 @@
 //
 
 #import <Cocoa/Cocoa.h>
-#import <Growl/Growl.h>
+#import <UserNotifications/UserNotifications.h>
 #import "Tunnel.h"
 
 
-@interface TunnelController : NSObject <GrowlApplicationBridgeDelegate> {
+@interface TunnelController : NSObject <UNUserNotificationCenterDelegate> {
 	
 	IBOutlet NSWindow* prefWindow;
 	IBOutlet NSWindow* tunnelWindow;

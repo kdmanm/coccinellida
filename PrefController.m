@@ -29,20 +29,10 @@
 		[[NSUserDefaults standardUserDefaults] setBool: YES forKey: @"growl"];
 		[[NSUserDefaults standardUserDefaults] synchronize];
 	}
-	
-	if( [[NSUserDefaults standardUserDefaults] objectForKey: @"update"] == nil){
-		[[NSUserDefaults standardUserDefaults] setBool: YES forKey: @"update"];
-		[[NSUserDefaults standardUserDefaults] synchronize];
-	}
-	
+
 	[soundEffectsButton setState: [[NSUserDefaults standardUserDefaults] boolForKey: @"sound"] ? NSOnState : NSOffState];
 	[growlNotificationsButton setState: [[NSUserDefaults standardUserDefaults] boolForKey: @"growl"] ? NSOnState : NSOffState];
-	[checkForUpdatesButton setState: [[NSUserDefaults standardUserDefaults] boolForKey: @"update"] ? NSOnState : NSOffState];
-	
-	// Check for updates
-	[updater setAutomaticallyChecksForUpdates: [checkForUpdatesButton state] == NSOnState ? YES : NO];
-	[updater resetUpdateCycle];
-	
+
 	// Check startup on login
 	NSURL* url = [NSURL fileURLWithPath: [[NSBundle mainBundle] bundlePath]];
 	int ind = [self loginItemIndex: url];
@@ -63,14 +53,7 @@
 	[[NSUserDefaults standardUserDefaults] synchronize];
 }
 
-- (IBAction) checkForUpdates: (id) sender {
-	[[NSUserDefaults standardUserDefaults] setBool: [checkForUpdatesButton state] == NSOnState forKey: @"update"];
-	[[NSUserDefaults standardUserDefaults] synchronize];
-	[updater setAutomaticallyChecksForUpdates: [checkForUpdatesButton state] == NSOnState ? YES : NO];
-	[updater resetUpdateCycle];
-}
-
-- (NSArray *)toolbarSelectableItemIdentifiers: (NSToolbar *)toolbar {	
+- (NSArray *)toolbarSelectableItemIdentifiers: (NSToolbar *)toolbar {
     return [NSArray arrayWithObjects: [generalToolbarItem itemIdentifier], [tunnelsToolbarItem itemIdentifier], nil];
 }
 
